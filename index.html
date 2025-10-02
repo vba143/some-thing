@@ -1,112 +1,22 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2575.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
-    span.s1 {font-kerning: none}
-  </style>
+  <meta charset="UTF-8" />
+  <title>Your Public IP</title>
 </head>
 <body>
-<p class="p1"><span class="s1">&lt;!doctype html&gt;</span></p>
-<p class="p1"><span class="s1">&lt;html lang="en"&gt;</span></p>
-<p class="p1"><span class="s1">&lt;head&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta charset="utf-8" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width,initial-scale=1" /&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;title&gt;Show Public IP&lt;/title&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;style&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial; padding: 2rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.card { max-width:480px; margin:0 auto; padding:1.25rem 1.5rem; border:1px solid #e3e3e3; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,.04); }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.ip { font-size:1.7rem; font-weight:600; color:#1f2937; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>.hint { color:#6b7280; margin-top:.5rem; font-size:.95rem; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>button { margin-top:1rem; padding:.5rem .85rem; border-radius:8px; border:0; background:#2563eb; color:white; cursor:pointer; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>button:disabled { background:#94b3ff; cursor:default; }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/head&gt;</span></p>
-<p class="p1"><span class="s1">&lt;body&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;div class="card" role="region" aria-label="Public IP"&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;h2&gt;Your public IP address&lt;/h2&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="result" class="ip"&gt;—&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;div id="hint" class="hint"&gt;Click the button to look up your public IP using a public service.&lt;/div&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>&lt;button id="refresh"&gt;Get IP&lt;/button&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;script&gt;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// List of public "what is my IP" endpoints (JSON)</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// ipify is primary; others used as fallback.</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const endpoints = [</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'https://api.ipify.org?format=json',<span class="Apple-converted-space">    </span>// returns { "ip": "x.x.x.x" }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'https://ifconfig.co/json', <span class="Apple-converted-space">            </span>// returns { ip: "x.x.x.x", ... }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'https://ipinfo.io/json'<span class="Apple-converted-space">                </span>// returns { ip: "x.x.x.x", ... }</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>];</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const resultEl = document.getElementById('result');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const hintEl <span class="Apple-converted-space">  </span>= document.getElementById('hint');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const btn<span class="Apple-converted-space">      </span>= document.getElementById('refresh');</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Try endpoints in order until one returns an IP</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function fetchPublicIP(timeoutMs = 8000) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>for (const url of endpoints) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>try {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// small fetch with timeout</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const controller = new AbortController();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const id = setTimeout(() =&gt; controller.abort(), timeoutMs);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const resp = await fetch(url, { signal: controller.signal });</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>clearTimeout(id);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (!resp.ok) throw new Error('HTTP ' + resp.status);</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>const text = await resp.text();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// handle JSON or plaintext</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>let ip = null;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>try {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>const j = JSON.parse(text);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// common keys</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ip = j.ip || j.IP || j.address || j.client_ip || j.hostname;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>} catch (e) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>// not JSON — maybe plaintext like "1.2.3.4"</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>ip = text.trim();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// basic validation for IPv4 / IPv6</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>if (ip &amp;&amp; (/^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(ip) || ip.includes(':'))) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>return { ip, source: url };</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>} catch (err) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// network error or aborted — try next endpoint</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>// console.debug('fetch failed for', url, err);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>throw new Error('All IP lookup services failed or blocked.');</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>async function showIP() {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>btn.disabled = true;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>resultEl.textContent = 'Looking up…';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>hintEl.textContent = 'Contacting public IP services — requires internet and that the services are reachable.';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>try {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const { ip, source } = await fetchPublicIP();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resultEl.textContent = ip;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>hintEl.innerHTML = `Reported by &lt;code&gt;${source}&lt;/code&gt;. Note: this is your public IP visible to the internet.`;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} catch (err) {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>resultEl.textContent = 'Unavailable';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>hintEl.textContent = 'Could not determine public IP (services blocked or offline).';</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>console.error(err);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>} finally {</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>btn.disabled = false;</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
-<p class="p2"><span class="s1"></span><br></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>btn.addEventListener('click', showIP);</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Optionally auto-run on load:</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// showIP();</span></p>
-<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>&lt;/script&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/body&gt;</span></p>
-<p class="p1"><span class="s1">&lt;/html&gt;</span></p>
+  <h1>Your Public IP is:</h1>
+  <div id="ip">Loading...</div>
+
+  <script>
+    fetch('https://api.ipify.org?format=json')
+      .then(response => response.json())
+      .then(data => {
+        document.getElementById('ip').textContent = data.ip;
+      })
+      .catch(() => {
+        document.getElementById('ip').textContent = 'Unable to get IP';
+      });
+  </script>
 </body>
 </html>
